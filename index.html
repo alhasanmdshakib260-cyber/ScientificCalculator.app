@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scientific Calculator</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="calculator" aria-label="Scientific Calculator">
+      <!-- Top Status / Title Bar -->
+      <header class="calc-header">
+        <div class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <h1>Scientific Calculator</h1>
+        </div>
+        <div class="status-badges">
+          <span id="modeBadge" class="badge badge-mode" aria-live="polite" title="Current angle mode">DEG</span>
+          <span id="memBadge" class="badge badge-mem" aria-live="polite" hidden title="Stored memory value">M: 0</span>
+        </div>
+      </header>
+
+      <!-- Display Screen -->
+      <div class="display" role="region" aria-label="Calculator display">
+        <div class="display-meta">
+          <span id="expressionPreview" class="expression-preview" aria-live="polite"></span>
+          <span id="charCounter" class="char-counter" title="Characters used / maximum allowed">0 / 100</span>
+        </div>
+        <div id="expressionDisplay" class="expression-display" aria-label="Current expression" tabindex="0">0</div>
+        <div id="resultDisplay" class="result-display" aria-live="assertive">= 0</div>
+        <div id="errorDisplay" class="error-display" role="alert" hidden></div>
+      </div>
+
+      <!-- Mode & Memory Toolbar -->
+      <div class="toolbar">
+        <div class="mode-switch" role="group" aria-label="Angle mode">
+          <button type="button" class="mode-btn active" data-mode="DEG" aria-pressed="true">DEG</button>
+          <button type="button" class="mode-btn" data-mode="RAD" aria-pressed="false">RAD</button>
+          <button type="button" class="mode-btn" data-mode="GRAD" aria-pressed="false">GRAD</button>
+        </div>
+
+        <div class="memory-keys" role="group" aria-label="Memory controls">
+          <button type="button" class="mem-btn" data-action="mc" title="Memory Clear">MC</button>
+          <button type="button" class="mem-btn" data-action="mr" title="Memory Recall">MR</button>
+          <button type="button" class="mem-btn" data-action="mplus" title="Memory Add">M+</button>
+          <button type="button" class="mem-btn" data-action="mminus" title="Memory Subtract">M&minus;</button>
+        </div>
+      </div>
+
+      <!-- Main 8x6 Keypad -->
+      <div class="keypad" role="group" aria-label="Calculator keypad">
+        <!-- Row 1: Trigonometric & Hyperbolic -->
+        <button type="button" class="key key-sci" data-insert="sin(" aria-label="Sine">sin</button>
+        <button type="button" class="key key-sci" data-insert="cos(" aria-label="Cosine">cos</button>
+        <button type="button" class="key key-sci" data-insert="tan(" aria-label="Tangent">tan</button>
+        <button type="button" class="key key-sci" data-insert="sinh(" aria-label="Hyperbolic sine">sinh</button>
+        <button type="button" class="key key-sci" data-insert="cosh(" aria-label="Hyperbolic cosine">cosh</button>
+        <button type="button" class="key key-sci" data-insert="tanh(" aria-label="Hyperbolic tangent">tanh</button>
+
+        <!-- Row 2: Inverse Trig, Logs & Exp -->
+        <button type="button" class="key key-sci" data-insert="asin(" aria-label="Inverse sine">sin<sup>&minus;1</sup></button>
+        <button type="button" class="key key-sci" data-insert="acos(" aria-label="Inverse cosine">cos<sup>&minus;1</sup></button>
+        <button type="button" class="key key-sci" data-insert="atan(" aria-label="Inverse tangent">tan<sup>&minus;1</sup></button>
+        <button type="button" class="key key-sci" data-insert="log(" aria-label="Logarithm base 10">log</button>
+        <button type="button" class="key key-sci" data-insert="ln(" aria-label="Natural logarithm">ln</button>
+        <button type="button" class="key key-sci" data-insert="exp(" aria-label="e to the power of x">e<sup>x</sup></button>
+
+        <!-- Row 3: Powers & Roots -->
+        <button type="button" class="key key-sci" data-insert="²" aria-label="Square">x<sup>2</sup></button>
+        <button type="button" class="key key-sci" data-insert="³" aria-label="Cube">x<sup>3</sup></button>
+        <button type="button" class="key key-sci" data-insert="^" aria-label="Power x to the y">x<sup>y</sup></button>
+        <button type="button" class="key key-sci" data-insert="pow10(" aria-label="10 to the power of x">10<sup>x</sup></button>
+        <button type="button" class="key key-sci" data-insert="√(" aria-label="Square root">&radic;x</button>
+        <button type="button" class="key key-sci" data-insert="∛(" aria-label="Cube root">&#8731;x</button>
+
+        <!-- Row 4: More Scientific -->
+        <button type="button" class="key key-sci" data-insert="ʸ√" aria-label="y-th root of x" title="Enter degree, then ʸ√, then value (e.g. 3ʸ√27)"><sup>y</sup>&radic;x</button>
+        <button type="button" class="key key-sci" data-insert="!" aria-label="Factorial">x!</button>
+        <button type="button" class="key key-sci" data-action="reciprocal" aria-label="Reciprocal 1 over x">1/x</button>
+        <button type="button" class="key key-sci" data-insert="abs(" aria-label="Absolute value">|x|</button>
+        <button type="button" class="key key-sci" data-insert="%" aria-label="Percentage">%</button>
+        <button type="button" class="key key-sci" data-action="negate" aria-label="Toggle sign">&plusmn;</button>
+
+        <!-- Row 5: 7-8-9 & Clear Controls -->
+        <button type="button" class="key key-num" data-insert="7">7</button>
+        <button type="button" class="key key-num" data-insert="8">8</button>
+        <button type="button" class="key key-num" data-insert="9">9</button>
+        <button type="button" class="key key-clear" data-action="del" aria-label="Backspace">DEL</button>
+        <button type="button" class="key key-clear" data-action="clear" aria-label="Clear entry">C</button>
+        <button type="button" class="key key-ac" data-action="allclear" aria-label="All Clear">AC</button>
+
+        <!-- Row 6: 4-5-6 & × ÷ ( -->
+        <button type="button" class="key key-num" data-insert="4">4</button>
+        <button type="button" class="key key-num" data-insert="5">5</button>
+        <button type="button" class="key key-num" data-insert="6">6</button>
+        <button type="button" class="key key-op" data-insert="×" aria-label="Multiply">&times;</button>
+        <button type="button" class="key key-op" data-insert="÷" aria-label="Divide">&divide;</button>
+        <button type="button" class="key key-op" data-insert="(" aria-label="Open parenthesis">(</button>
+
+        <!-- Row 7: 1-2-3 & + − ) -->
+        <button type="button" class="key key-num" data-insert="1">1</button>
+        <button type="button" class="key key-num" data-insert="2">2</button>
+        <button type="button" class="key key-num" data-insert="3">3</button>
+        <button type="button" class="key key-op" data-insert="+" aria-label="Add">+</button>
+        <button type="button" class="key key-op" data-insert="−" aria-label="Subtract">&minus;</button>
+        <button type="button" class="key key-op" data-insert=")" aria-label="Close parenthesis">)</button>
+
+        <!-- Row 8: 0 . π e Ans = -->
+        <button type="button" class="key key-num" data-insert="0">0</button>
+        <button type="button" class="key key-num" data-insert=".">.</button>
+        <button type="button" class="key key-const" data-insert="π" aria-label="Pi constant">&pi;</button>
+        <button type="button" class="key key-const" data-insert="e" aria-label="Euler number e">e</button>
+        <button type="button" class="key key-ans" data-insert="Ans" aria-label="Previous answer">Ans</button>
+        <button type="button" class="key key-equals" data-action="equals" aria-label="Equals">=</button>
+      </div>
+
+      <!-- Collapsible Keyboard Reference -->
+      <details class="shortcuts-help">
+        <summary>Keyboard Shortcuts</summary>
+        <p>
+          <code>0–9 . + - * / ( ) ^ ! %</code> type directly &bull;
+          <code>Enter</code> or <code>=</code> evaluate &bull;
+          <code>Backspace</code> delete &bull;
+          <code>Esc</code> clear (<code>Shift+Esc</code> all clear) &bull;
+          <code>s/c/t</code> sin/cos/tan &bull;
+          <code>l/n</code> log/ln &bull;
+          <code>p</code> &pi; &bull;
+          <code>r</code> &radic; &bull;
+          <code>a</code> Ans &bull;
+          <code>q</code> x&sup2;
+        </p>
+      </details>
+    </section>
+
+    <!-- Calculation History Panel -->
+    <aside class="history-panel" aria-label="Calculation history">
+      <div class="history-header">
+        <h2>History</h2>
+        <button type="button" id="clearHistoryBtn" class="history-clear-btn" title="Clear calculation history">Clear</button>
+      </div>
+      <p class="history-hint">Click a result to reuse it, or click an expression to reload it.</p>
+      <ul id="historyList" class="history-list" aria-live="polite">
+        <li class="history-empty">No calculations yet.</li>
+      </ul>
+      <footer class="privacy-note">
+        Runs locally in your browser. No data is collected or sent anywhere.
+      </footer>
+    </aside>
+  </main>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
